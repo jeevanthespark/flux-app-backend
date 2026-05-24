@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  backend-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      - NODE_ENV=test
+      - MONGODB_URI=mongodb://mongo-test:27017/ecommerce_test
+    depends_on:
+      mongo-test:
+        condition: service_healthy
+    volumes:
+      - ./coverage:/app/coverage
+    networks:
+      - test-network
+
+  mongo-test:
+    image: mongo:7
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - test-network
+
+networks:
+  test-network:
+    driver: bridge

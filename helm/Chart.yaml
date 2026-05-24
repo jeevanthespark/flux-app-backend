@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ecommerce-backend
+description: Helm chart for ecommerce backend API
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
